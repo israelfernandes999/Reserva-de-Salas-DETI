@@ -13,5 +13,11 @@ public class Laboratorio extends Sala {
 
     @Override
     public String getTipo() { return "LABORATORIO"; }
+
+    @Override
+    public String[] getFinalidadesPermitidas() {
+        return new String[]{"Aula Prática"};
+    }
+
 }
 

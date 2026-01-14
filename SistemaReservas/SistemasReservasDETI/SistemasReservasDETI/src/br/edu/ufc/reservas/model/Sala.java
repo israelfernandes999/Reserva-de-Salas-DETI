@@ -13,6 +13,7 @@ public abstract class Sala {
 
     // Método abstrato: Força as subclasses a definirem suas regras (Polimorfismo)
     public abstract boolean permiteFinalidade(String finalidade);
+    public abstract String[] getFinalidadesPermitidas();
 
     public String getId() { return id; }
     public String getNome() { return nome; }

@@ -15,4 +15,10 @@ public class Auditorio extends Sala {
 
     @Override
     public String getTipo() { return "AUDITORIO"; }
+
+    @Override
+    public String[] getFinalidadesPermitidas() {
+        return new String[]{"Palestra", "Evento", "Aula"};
+    }
+
 }

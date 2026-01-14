@@ -13,4 +13,10 @@ public class SalaReuniao extends Sala {
 
     @Override
     public String getTipo() { return "REUNIAO"; }
+
+    @Override
+    public String[] getFinalidadesPermitidas() {
+        return new String[]{"Reunião"};
+    }
+
 }

@@ -14,12 +14,12 @@ public class CriarReservaGUI extends JFrame {
         this.service = service;
 
         setTitle("Criar Reserva");
-        setSize(500, 420);
+        setSize(520, 420);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(UIStyle.BACKGROUND);
+        JPanel root = new JPanel(new BorderLayout());
+        root.setBackground(UIStyle.BACKGROUND);
 
         // ===== TÍTULO =====
         JLabel titulo = new JLabel("Criar Reserva", SwingConstants.CENTER);
@@ -33,12 +33,14 @@ public class CriarReservaGUI extends JFrame {
         form.setBorder(BorderFactory.createEmptyBorder(10, 40, 10, 40));
 
         JTextField txtMatricula = new JTextField();
+
         JComboBox<Sala> cbSalas =
                 new JComboBox<>(service.listarSalas().toArray(new Sala[0]));
 
+        JComboBox<String> cbFinalidades = new JComboBox<>();
+
         JTextField txtInicio = new JTextField("10/01/2026 08:00");
         JTextField txtFim = new JTextField("10/01/2026 10:00");
-        JTextField txtFinalidade = new JTextField();
 
         form.add(new JLabel("Matrícula do Usuário:"));
         form.add(txtMatricula);
@@ -46,16 +48,16 @@ public class CriarReservaGUI extends JFrame {
         form.add(new JLabel("Sala:"));
         form.add(cbSalas);
 
+        form.add(new JLabel("Finalidade:"));
+        form.add(cbFinalidades);
+
         form.add(new JLabel("Início (dd/MM/yyyy HH:mm):"));
         form.add(txtInicio);
 
         form.add(new JLabel("Fim (dd/MM/yyyy HH:mm):"));
         form.add(txtFim);
 
-        form.add(new JLabel("Finalidade:"));
-        form.add(txtFinalidade);
-
-        // ===== BOTOES =====
+        // ===== BOTÕES =====
         JPanel botoes = new JPanel();
         botoes.setBackground(UIStyle.BACKGROUND);
 
@@ -65,18 +67,26 @@ public class CriarReservaGUI extends JFrame {
         botoes.add(btnSalvar);
         botoes.add(btnVoltar);
 
-        panel.add(titulo, BorderLayout.NORTH);
-        panel.add(form, BorderLayout.CENTER);
-        panel.add(botoes, BorderLayout.SOUTH);
+        // ===== COMPORTAMENTO DINÂMICO =====
+        cbSalas.addActionListener(e -> {
+            Sala sala = (Sala) cbSalas.getSelectedItem();
+            cbFinalidades.removeAllItems();
 
-        add(panel);
+            if (sala != null) {
+                for (String f : sala.getFinalidadesPermitidas()) {
+                    cbFinalidades.addItem(f);
+                }
+            }
+        });
 
-        // ===== AÇOES =====
+        // Inicializa finalidades da primeira sala
+        cbSalas.setSelectedIndex(0);
+
+        // ===== AÇÕES =====
         btnSalvar.addActionListener(e -> {
             try {
-                if (txtMatricula.getText().trim().isEmpty()
-                        || txtFinalidade.getText().trim().isEmpty()) {
-                    throw new IllegalArgumentException("Todos os campos são obrigatórios.");
+                if (txtMatricula.getText().trim().isEmpty()) {
+                    throw new IllegalArgumentException("Informe a matrícula.");
                 }
 
                 service.realizarReserva(
@@ -84,7 +94,7 @@ public class CriarReservaGUI extends JFrame {
                         txtMatricula.getText().trim(),
                         txtInicio.getText().trim(),
                         txtFim.getText().trim(),
-                        txtFinalidade.getText().trim()
+                        (String) cbFinalidades.getSelectedItem()
                 );
 
                 JOptionPane.showMessageDialog(this,
@@ -104,6 +114,12 @@ public class CriarReservaGUI extends JFrame {
             new MainGUI().setVisible(true);
             dispose();
         });
+
+        root.add(titulo, BorderLayout.NORTH);
+        root.add(form, BorderLayout.CENTER);
+        root.add(botoes, BorderLayout.SOUTH);
+
+        add(root);
     }
 
     private JButton criarBotao(String texto, Color cor) {

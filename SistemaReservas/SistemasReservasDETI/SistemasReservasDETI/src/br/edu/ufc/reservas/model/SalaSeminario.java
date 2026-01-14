@@ -14,4 +14,10 @@ public class SalaSeminario extends Sala {
 
     @Override
     public String getTipo() { return "SEMINARIO"; }
+
+    @Override
+    public String[] getFinalidadesPermitidas() {
+        return new String[]{"Seminário", "Palestra", "Aula"};
+    }
+
 }

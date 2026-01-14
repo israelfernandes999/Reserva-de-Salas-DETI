@@ -78,9 +78,9 @@ public class SistemaReservasService {
         if (fim.isBefore(inicio)) throw new ReservaException("Data final anterior à inicial.");
 
         // 1. Validação Polimórfica (Cada sala sabe suas regras)
-        if (!sala.permiteFinalidade(finalidade)) {
-            throw new RegraSalaException("Finalidade '" + finalidade + "' não permitida para " + sala.getTipo());
-        }
+//        if (!sala.permiteFinalidade(finalidade)) {
+//            throw new RegraSalaException("Finalidade '" + finalidade + "' não permitida para " + sala.getTipo());
+//        }
 
         // 2. Validação de Conflito de Horário
         for (Reserva r : reservas) {
